@@ -1,0 +1,2159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Programming Problems in C++</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* A light gray background */
+        }
+        .problem-card {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .problem-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        pre {
+            background-color: #1e293b; /* A dark slate background for code */
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            font-size: 0.875rem;
+        }
+        code {
+            font-family: 'Fira Code', 'Courier New', monospace;
+        }
+        .recurrence {
+            background-color: #eef2ff;
+            color: #4338ca;
+            padding: 0.75rem 1rem;
+            border-radius: 0.375rem;
+            border-left: 4px solid #6366f1;
+            font-family: 'Courier New', monospace;
+            font-weight: 500;
+        }
+        .group-title {
+            border-bottom: 2px solid #6366f1;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="container mx-auto px-4 py-8 md:py-12">
+        <header class="text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900">Dynamic Programming Patterns in C++</h1>
+            <p class="mt-3 text-lg text-gray-600">A collection of DP problems grouped by similar recurrence relations.</p>
+        </header>
+
+        <!-- Search Input -->
+        <div class="mb-10 max-w-2xl mx-auto">
+            <input type="text" id="searchInput" onkeyup="filterProblems()" placeholder="Search for a problem..." class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-shadow">
+        </div>
+
+        <main id="problemsContainer">
+
+            <!-- Group 1: 1D DP / Linear Recurrence -->
+            <section class="mb-12 problem-group">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-800 group-title">1. 1D DP: Linear Recurrence Relations</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    
+                    <!-- Problem: Fibonacci -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Fibonacci Numbers</h3>
+                        <p class="mb-4 text-gray-600">Find the N-th Fibonacci number. The sequence starts with F(0) = 0, F(1) = 1, and each subsequent number is the sum of the two preceding ones.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                            `dp[i] = dp[i-1] + dp[i-2]`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(n) time, O(n) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+int fib(int n) {
+    if (n <= 1) return n;
+    std::vector&lt;int&gt; dp(n + 1);
+    dp[0] = 0;
+    dp[1] = 1;
+    for (int i = 2; i <= n; ++i) {
+        dp[i] = dp[i-1] + dp[i-2];
+    }
+    return dp[n];
+}
+int main() { std::cout &lt;&lt; "Fib(10): " &lt;&lt; fib(10) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                    <!-- Problem: Climbing Stairs -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Climbing Stairs</h3>
+                        <p class="mb-4 text-gray-600">You are climbing a staircase. It takes n steps to reach the top. Each time you can either climb 1 or 2 steps. In how many distinct ways can you climb to the top?</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                           `ways[i] = ways[i-1] + ways[i-2]`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(n) time, O(n) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+int climbStairs(int n) {
+    if (n <= 2) return n;
+    std::vector&lt;int&gt; dp(n + 1);
+    dp[1] = 1;
+    dp[2] = 2;
+    for (int i = 3; i <= n; ++i) {
+        dp[i] = dp[i-1] + dp[i-2];
+    }
+    return dp[n];
+}
+int main() { std::cout &lt;&lt; "Ways for 4 steps: " &lt;&lt; climbStairs(4) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                    <!-- Problem: Min Cost Climbing Stairs -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Min Cost Climbing Stairs</h3>
+                        <p class="mb-4 text-gray-600">Given an array `cost` where `cost[i]` is the cost to take step `i`, you can start from step 0 or 1. Once you pay the cost, you can climb one or two steps. Find the minimum cost to reach the top of the floor.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                           `dp[i] = cost[i] + min(dp[i-1], dp[i-2])`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(n) time, O(n) space (can be O(1))
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+int minCostClimbingStairs(const std::vector&lt;int&gt;&amp; cost) {
+    int n = cost.size();
+    std::vector&lt;int&gt; dp(n + 1);
+    for (int i = 2; i <= n; ++i) {
+        dp[i] = std::min(dp[i-1] + cost[i-1], dp[i-2] + cost[i-2]);
+    }
+    return dp[n];
+}
+int main() { std::vector&lt;int&gt; c={10,15,20}; std::cout &lt;&lt; "Min cost: " &lt;&lt; minCostClimbingStairs(c) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                    <!-- Problem: House Robber -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">House Robber</h3>
+                        <p class="mb-4 text-gray-600">Given an array of non-negative integers representing the amount of money of each house, determine the maximum amount of money you can rob tonight without alerting the police (cannot rob two adjacent houses).</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                           `dp[i] = max(dp[i-1], dp[i-2] + nums[i])`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(n) time, O(n) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+int rob(const std::vector&lt;int&gt;&amp; nums) {
+    if (nums.empty()) return 0;
+    if (nums.size() == 1) return nums[0];
+    std::vector&lt;int&gt; dp(nums.size());
+    dp[0] = nums[0];
+    dp[1] = std::max(nums[0], nums[1]);
+    for (size_t i = 2; i &lt; nums.size(); ++i) {
+        dp[i] = std::max(dp[i-1], dp[i-2] + nums[i]);
+    }
+    return dp.back();
+}
+int main() { std::vector&lt;int&gt; h = {2,7,9,3,1}; std::cout &lt;&lt; "Max money: " &lt;&lt; rob(h) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                    <!-- Problem: House Robber II -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">House Robber II</h3>
+                        <p class="mb-4 text-gray-600">An extension of House Robber where the houses are arranged in a circle, meaning the first and last houses are adjacent. The problem is broken into two subproblems: rob houses 0 to n-2, or rob houses 1 to n-1.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                           `max(rob_linear(nums[0..n-2]), rob_linear(nums[1..n-1]))`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(n) time, O(1) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+int rob_linear(const std::vector&lt;int&gt;&amp; nums) {
+    int rob1 = 0, rob2 = 0;
+    for (int n : nums) {
+        int temp = std::max(n + rob1, rob2);
+        rob1 = rob2;
+        rob2 = temp;
+    }
+    return rob2;
+}
+int robII(std::vector&lt;int&gt;&amp; nums) {
+    if (nums.size() == 1) return nums[0];
+    std::vector&lt;int&gt; v1(nums.begin(), nums.end() - 1);
+    std::vector&lt;int&gt; v2(nums.begin() + 1, nums.end());
+    return std::max(rob_linear(v1), rob_linear(v2));
+}
+int main() { std::vector&lt;int&gt; h = {1,2,3,1}; std::cout &lt;&lt; "Max money II: " &lt;&lt; robII(h) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+                    
+                    <!-- Problem: Maximum Subarray -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Maximum Subarray</h3>
+                        <p class="mb-4 text-gray-600">Given an integer array, find the contiguous subarray which has the largest sum and return its sum.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                           `dp[i] = max(nums[i], nums[i] + dp[i-1])`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(n) time, O(1) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+int maxSubArray(const std::vector&lt;int&gt;&amp; nums) {
+    if (nums.empty()) return 0;
+    int currentMax = nums[0], globalMax = nums[0];
+    for (size_t i = 1; i &lt; nums.size(); ++i) {
+        currentMax = std::max(nums[i], nums[i] + currentMax);
+        globalMax = std::max(globalMax, currentMax);
+    }
+    return globalMax;
+}
+int main() { std::vector&lt;int&gt; a = {-2,1,-3,4,-1,2,1,-5,4}; std::cout &lt;&lt; "Max sum: " &lt;&lt; maxSubArray(a) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+                    
+                    <!-- Problem: Maximum Product Subarray -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Maximum Product Subarray</h3>
+                        <p class="mb-4 text-gray-600">Given an integer array, find the contiguous subarray which has the largest product and return its product. Must handle negative numbers.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                           `curr_max = max({n, n * prev_max, n * prev_min})`<br>
+                           `curr_min = min({n, n * prev_max, n * prev_min})`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(n) time, O(1) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+int maxProduct(const std::vector&lt;int&gt;&amp; nums) {
+    if (nums.empty()) return 0;
+    int max_so_far = nums[0], min_so_far = nums[0], result = max_so_far;
+    for (size_t i = 1; i < nums.size(); ++i) {
+        int curr = nums[i];
+        int temp_max = std::max({curr, curr * max_so_far, curr * min_so_far});
+        min_so_far = std::min({curr, curr * max_so_far, curr * min_so_far});
+        max_so_far = temp_max;
+        result = std::max(max_so_far, result);
+    }
+    return result;
+}
+int main() { std::vector&lt;int&gt; a = {2,3,-2,4}; std::cout &lt;&lt; "Max product: " &lt;&lt; maxProduct(a) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                    <!-- Problem: Word Break -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Word Break</h3>
+                        <p class="mb-4 text-gray-600">Given a string and a dictionary of words, determine if the string can be segmented into a sequence of one or more dictionary words.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                           `dp[i] = OR over j&lt;i { dp[j] && dict.contains(s[j..i-1]) }`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(n^2) time, O(n) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;unordered_set&gt;
+bool wordBreak(std::string s, const std::vector&lt;std::string&gt;&amp; wordDict) {
+    std::unordered_set&lt;std::string&gt; dict(wordDict.begin(), wordDict.end());
+    std::vector&lt;bool&gt; dp(s.length() + 1, false);
+    dp[0] = true;
+    for (int i = 1; i &lt;= s.length(); ++i) {
+        for (int j = 0; j &lt; i; ++j) {
+            if (dp[j] && dict.count(s.substr(j, i - j))) {
+                dp[i] = true;
+                break;
+            }
+        }
+    }
+    return dp[s.length()];
+}
+int main() { std::vector&lt;std::string&gt; d = {"leet", "code"}; std::cout &lt;&lt; "Word Break: " &lt;&lt; std::boolalpha &lt;&lt; wordBreak("leetcode", d) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                    <!-- Problem: Decode Ways -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Decode Ways</h3>
+                        <p class="mb-4 text-gray-600">A message containing letters from A-Z is being encoded to numbers using the mapping 'A' -> 1, ..., 'Z' -> 26. Given a string of digits, determine the total number of ways to decode it.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                           `dp[i] = (s[i-1] != '0' ? dp[i-1] : 0) + (isValid(s[i-2..i-1]) ? dp[i-2] : 0)`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(n) time, O(n) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+int numDecodings(std::string s) {
+    if (s.empty() || s[0] == '0') return 0;
+    int n = s.length();
+    std::vector&lt;int&gt; dp(n + 1);
+    dp[0] = 1;
+    dp[1] = 1;
+    for (int i = 2; i <= n; ++i) {
+        int one = std::stoi(s.substr(i - 1, 1));
+        int two = std::stoi(s.substr(i - 2, 2));
+        if (one >= 1) dp[i] += dp[i-1];
+        if (two >= 10 && two <= 26) dp[i] += dp[i-2];
+    }
+    return dp[n];
+}
+int main() { std::cout &lt;&lt; "Decode ways '226': " &lt;&lt; numDecodings("226") &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                     <!-- Problem: Perfect Squares -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Perfect Squares</h3>
+                        <p class="mb-4 text-gray-600">Given a positive integer `n`, find the least number of perfect square numbers (e.g., 1, 4, 9, 16, ...) which sum to `n`.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                           `dp[i] = 1 + min(dp[i - j*j]) for all j*j <= i`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(n*sqrt(n)) time, O(n) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+#include &lt;climits&gt;
+int numSquares(int n) {
+    std::vector&lt;int&gt; dp(n + 1, INT_MAX);
+    dp[0] = 0;
+    for (int i = 1; i <= n; ++i) {
+        for (int j = 1; j * j <= i; ++j) {
+            dp[i] = std::min(dp[i], dp[i - j*j] + 1);
+        }
+    }
+    return dp[n];
+}
+int main() { std::cout &lt;&lt; "Num squares for 12: " &lt;&lt; numSquares(12) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+                    
+                    <!-- Problem: Integer Break -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Integer Break</h3>
+                        <p class="mb-4 text-gray-600">Given an integer n, break it into the sum of k positive integers, where k >= 2, and maximize the product of those integers.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                           `dp[i] = max(dp[i], max(j, dp[j]) * max(i-j, dp[i-j]))`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(n^2) time, O(n) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+int integerBreak(int n) {
+    std::vector&lt;int&gt; dp(n + 1, 0);
+    dp[1] = 1;
+    for (int i = 2; i <= n; ++i) {
+        for (int j = 1; j < i; ++j) {
+            dp[i] = std::max(dp[i], std::max(j, dp[j]) * std::max(i - j, dp[i - j]));
+        }
+    }
+    return dp[n];
+}
+int main() { std::cout &lt;&lt; "Max product for 10: " &lt;&lt; integerBreak(10) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                    <!-- Problem: Ugly Number II -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Ugly Number II</h3>
+                        <p class="mb-4 text-gray-600">An ugly number is a positive integer whose prime factors are limited to 2, 3, and 5. Find the nth ugly number.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                           `dp[i] = min(dp[p2]*2, dp[p3]*3, dp[p5]*5)`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(n) time, O(n) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+int nthUglyNumber(int n) {
+    std::vector&lt;int&gt; dp(n);
+    dp[0] = 1;
+    int p2 = 0, p3 = 0, p5 = 0;
+    for (int i = 1; i < n; ++i) {
+        dp[i] = std::min({dp[p2]*2, dp[p3]*3, dp[p5]*5});
+        if (dp[i] == dp[p2]*2) p2++;
+        if (dp[i] == dp[p3]*3) p3++;
+        if (dp[i] == dp[p5]*5) p5++;
+    }
+    return dp[n-1];
+}
+int main() { std::cout &lt;&lt; "10th ugly number: " &lt;&lt; nthUglyNumber(10) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Group 2: 2D DP / Grid Traversal -->
+            <section class="mb-12 problem-group">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-800 group-title">2. 2D DP: Grid Traversal</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    
+                    <!-- Problem: Unique Paths -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Unique Paths</h3>
+                        <p class="mb-4 text-gray-600">A robot is located at the top-left corner of a m x n grid and must reach the bottom-right corner by only moving down or right.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                            `dp[i][j] = dp[i-1][j] + dp[i][j-1]`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(m*n) time, O(m*n) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+int uniquePaths(int m, int n) {
+    std::vector&lt;std::vector&lt;int&gt;&gt; dp(m, std::vector&lt;int&gt;(n, 1));
+    for (int i = 1; i &lt; m; ++i) {
+        for (int j = 1; j &lt; n; ++j) {
+            dp[i][j] = dp[i-1][j] + dp[i][j-1];
+        }
+    }
+    return dp[m-1][n-1];
+}
+int main() { std::cout &lt;&lt; "Paths for 3x7 grid: " &lt;&lt; uniquePaths(3, 7) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                    <!-- Problem: Unique Paths II -->
+                     <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Unique Paths II (with Obstacles)</h3>
+                        <p class="mb-4 text-gray-600">A variation of Unique Paths where the grid contains obstacles. An obstacle is marked as 1 and an empty space is marked as 0.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                           `if (grid[i][j] == 1) dp[i][j] = 0;`<br>
+                           `else dp[i][j] = dp[i-1][j] + dp[i][j-1];`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(m*n) time, O(m*n) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+int uniquePathsWithObstacles(std::vector&lt;std::vector&lt;int&gt;&gt;&amp; grid) {
+    int m = grid.size(), n = grid[0].size();
+    std::vector&lt;std::vector&lt;long long&gt;&gt; dp(m, std::vector&lt;long long&gt;(n, 0));
+    if (grid[0][0] == 1) return 0;
+    dp[0][0] = 1;
+    for (int i = 1; i &lt; m; ++i) if (grid[i][0] == 0) dp[i][0] = dp[i-1][0];
+    for (int j = 1; j &lt; n; ++j) if (grid[0][j] == 0) dp[0][j] = dp[0][j-1];
+    for (int i = 1; i &lt; m; ++i) {
+        for (int j = 1; j &lt; n; ++j) {
+            if (grid[i][j] == 0) dp[i][j] = dp[i-1][j] + dp[i][j-1];
+        }
+    }
+    return dp[m-1][n-1];
+}
+int main() { std::vector&lt;std::vector&lt;int&gt;&gt; g = {{0,0,0},{0,1,0},{0,0,0}}; std::cout &lt;&lt; "Paths: " &lt;&lt; uniquePathsWithObstacles(g) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                    <!-- Problem: Minimum Path Sum -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Minimum Path Sum</h3>
+                        <p class="mb-4 text-gray-600">Given a m x n grid filled with non-negative numbers, find a path from top left to bottom right which minimizes the sum of all numbers along its path.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                           `dp[i][j] = grid[i][j] + min(dp[i-1][j], dp[i][j-1])`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(m*n) time, O(m*n) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+int minPathSum(std::vector&lt;std::vector&lt;int&gt;&gt;&amp; grid) {
+    int m = grid.size(), n = grid[0].size();
+    std::vector&lt;std::vector&lt;int&gt;&gt; dp = grid;
+    for (int i = 1; i &lt; m; ++i) dp[i][0] += dp[i-1][0];
+    for (int j = 1; j &lt; n; ++j) dp[0][j] += dp[0][j-1];
+    for (int i = 1; i &lt; m; ++i) {
+        for (int j = 1; j &lt; n; ++j) {
+            dp[i][j] += std::min(dp[i-1][j], dp[i][j-1]);
+        }
+    }
+    return dp[m-1][n-1];
+}
+int main() { std::vector&lt;std::vector&lt;int&gt;&gt; g = {{1,3,1},{1,5,1},{4,2,1}}; std::cout &lt;&lt; "Min path sum: " &lt;&lt; minPathSum(g) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                     <!-- Problem: Maximal Square -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Maximal Square</h3>
+                        <p class="mb-4 text-gray-600">Given a 2D binary matrix filled with 0s and 1s, find the largest square containing only 1s and return its area.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                           `if(m[i][j]=='1') dp[i][j] = 1+min({dp[i-1][j], dp[i][j-1], dp[i-1][j-1]})`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(m*n) time, O(m*n) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+int maximalSquare(std::vector&lt;std::vector&lt;char&gt;&gt;&amp; matrix) {
+    if (matrix.empty()) return 0;
+    int m = matrix.size(), n = matrix[0].size();
+    std::vector&lt;std::vector&lt;int&gt;&gt; dp(m + 1, std::vector&lt;int&gt;(n + 1, 0));
+    int maxSide = 0;
+    for (int i = 1; i <= m; ++i) {
+        for (int j = 1; j <= n; ++j) {
+            if (matrix[i-1][j-1] == '1') {
+                dp[i][j] = 1 + std::min({dp[i-1][j], dp[i][j-1], dp[i-1][j-1]});
+                maxSide = std::max(maxSide, dp[i][j]);
+            }
+        }
+    }
+    return maxSide * maxSide;
+}
+int main() { std::vector&lt;std::vector&lt;char&gt;&gt; m = {{'1','0','1'},{'1','1','1'},{'1','1','1'}}; std::cout &lt;&lt; "Max square area: " &lt;&lt; maximalSquare(m) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                     <!-- Problem: Maximal Rectangle -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Maximal Rectangle</h3>
+                        <p class="mb-4 text-gray-600">Given a 2D binary matrix filled with 0s and 1s, find the largest rectangle containing only 1s and return its area. This problem can be reduced to the "Largest Rectangle in Histogram" problem for each row.</p>
+                        <h4 class="font-semibold mb-2">Algorithm Idea:</h4>
+                        <div class="recurrence mb-4">
+                           For each row, build a histogram of heights of consecutive 1s. Then, for each row's histogram, calculate the largest rectangular area.
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(m*n) time, O(n) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+#include &lt;stack&gt;
+int largestRectangleArea(const std::vector&lt;int&gt;&amp; heights) {
+    std::stack&lt;int&gt; s;
+    int max_area = 0;
+    std::vector&lt;int&gt; h = heights;
+    h.push_back(0);
+    for (int i = 0; i < h.size(); ++i) {
+        while (!s.empty() && h[s.top()] >= h[i]) {
+            int height = h[s.top()]; s.pop();
+            int width = s.empty() ? i : i - s.top() - 1;
+            max_area = std::max(max_area, height * width);
+        }
+        s.push(i);
+    }
+    return max_area;
+}
+int maximalRectangle(std::vector&lt;std::vector&lt;char&gt;&gt;&amp; matrix) {
+    if (matrix.empty()) return 0;
+    int max_area = 0;
+    std::vector&lt;int&gt; heights(matrix[0].size(), 0);
+    for (int i = 0; i < matrix.size(); ++i) {
+        for (int j = 0; j < matrix[0].size(); ++j) {
+            heights[j] = matrix[i][j] == '1' ? heights[j] + 1 : 0;
+        }
+        max_area = std::max(max_area, largestRectangleArea(heights));
+    }
+    return max_area;
+}
+int main() { std::vector&lt;std::vector&lt;char&gt;&gt; m = {{'1','0','1'},{'1','1','1'}}; std::cout &lt;&lt; "Max rectangle: " &lt;&lt; maximalRectangle(m) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                    <!-- Problem: Longest Increasing Path in a Matrix -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Longest Increasing Path in a Matrix</h3>
+                        <p class="mb-4 text-gray-600">Given an integer matrix, find the length of the longest increasing path. From each cell, you can either move to four directions: left, right, up or down. You may not move diagonally or move outside of the boundary.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                           `dp[i][j] = 1 + max(dp[neighbors])` for all valid neighbors with smaller value. (Solved with DFS + Memoization).
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(m*n) time, O(m*n) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+std::vector&lt;std::vector&lt;int&gt;&gt; memo;
+int dfs(const std::vector&lt;std::vector&lt;int&gt;&gt;&amp; matrix, int i, int j) {
+    if (memo[i][j] != 0) return memo[i][j];
+    int m = matrix.size(), n = matrix[0].size();
+    int max_path = 1;
+    int dirs[] = {-1, 0, 1, 0, -1};
+    for (int k = 0; k < 4; ++k) {
+        int x = i + dirs[k], y = j + dirs[k+1];
+        if (x >= 0 && x < m && y >= 0 && y < n && matrix[x][y] > matrix[i][j]) {
+            max_path = std::max(max_path, 1 + dfs(matrix, x, y));
+        }
+    }
+    return memo[i][j] = max_path;
+}
+int longestIncreasingPath(const std::vector&lt;std::vector&lt;int&gt;&gt;&amp; matrix) {
+    if (matrix.empty()) return 0;
+    int m = matrix.size(), n = matrix[0].size();
+    memo.assign(m, std::vector&lt;int&gt;(n, 0));
+    int longest = 0;
+    for (int i = 0; i < m; ++i) {
+        for (int j = 0; j < n; ++j) {
+            longest = std::max(longest, dfs(matrix, i, j));
+        }
+    }
+    return longest;
+}
+int main() { std::vector&lt;std::vector&lt;int&gt;&gt; m = {{9,9,4},{6,6,8},{2,1,1}}; std::cout &lt;&lt; "LIP: " &lt;&lt; longestIncreasingPath(m) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                    <!-- Problem: Dungeon Game -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Dungeon Game</h3>
+                        <p class="mb-4 text-gray-600">Find the knight's minimum initial health to rescue the princess. The knight must travel from top-left to bottom-right, moving right or down. His health must always be > 0.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                           `dp[i][j] = max(1, min(dp[i+1][j], dp[i][j+1]) - dungeon[i][j])`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(m*n) time, O(m*n) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+#include &lt;climits&gt;
+int calculateMinimumHP(std::vector&lt;std::vector&lt;int&gt;&gt;&amp; dungeon) {
+    int m = dungeon.size(), n = dungeon[0].size();
+    std::vector&lt;std::vector&lt;int&gt;&gt; dp(m + 1, std::vector&lt;int&gt;(n + 1, INT_MAX));
+    dp[m][n-1] = 1; dp[m-1][n] = 1;
+    for (int i = m - 1; i >= 0; --i) {
+        for (int j = n - 1; j >= 0; --j) {
+            int need = std::min(dp[i+1][j], dp[i][j+1]) - dungeon[i][j];
+            dp[i][j] = std::max(1, need);
+        }
+    }
+    return dp[0][0];
+}
+int main() { std::vector&lt;std::vector&lt;int&gt;&gt; d = {{-2,-3,3},{-5,-10,1},{10,30,-5}}; std::cout &lt;&lt; "Min HP: " &lt;&lt; calculateMinimumHP(d) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                    <!-- Problem: Triangle -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Triangle</h3>
+                        <p class="mb-4 text-gray-600">Given a triangle array, find the minimum path sum from top to bottom. For each step, you may move to an adjacent number on the row below.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                           `dp[j] = triangle[i][j] + min(dp[j], dp[j+1])`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(n^2) time, O(n) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+int minimumTotal(std::vector&lt;std::vector&lt;int&gt;&gt;&amp; triangle) {
+    std::vector&lt;int&gt; dp = triangle.back();
+    for (int i = triangle.size() - 2; i >= 0; --i) {
+        for (int j = 0; j &lt;= i; ++j) {
+            dp[j] = triangle[i][j] + std::min(dp[j], dp[j+1]);
+        }
+    }
+    return dp[0];
+}
+int main() { std::vector&lt;std::vector&lt;int&gt;&gt; t = {{2},{3,4},{6,5,7},{4,1,8,3}}; std::cout &lt;&lt; "Min total: " &lt;&lt; minimumTotal(t) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                </div>
+            </section>
+            
+            <!-- Group 3: LCS Variants -->
+            <section class="mb-12 problem-group">
+                 <h2 class="text-2xl md:text-3xl font-bold text-gray-800 group-title">3. Longest Common Subsequence (LCS) Variants</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                    <!-- Problem: Longest Common Subsequence -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Longest Common Subsequence</h3>
+                        <p class="mb-4 text-gray-600">Given two strings, find the length of the longest subsequence present in both of them.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                            `if (t1[i] == t2[j]) dp[i][j] = 1 + dp[i-1][j-1]` <br>
+                            `else dp[i][j] = max(dp[i-1][j], dp[i][j-1])`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(m*n) time, O(m*n) space
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+int lcs(std::string t1, std::string t2) {
+    int m = t1.length(), n = t2.length();
+    std::vector&lt;std::vector&lt;int&gt;&gt; dp(m + 1, std::vector&lt;int&gt;(n + 1, 0));
+    for (int i = 1; i <= m; ++i) {
+        for (int j = 1; j <= n; ++j) {
+            if (t1[i-1] == t2[j-1]) dp[i][j] = 1 + dp[i-1][j-1];
+            else dp[i][j] = std::max(dp[i-1][j], dp[i][j-1]);
+        }
+    }
+    return dp[m][n];
+}
+int main() { std::cout &lt;&lt; "LCS: " &lt;&lt; lcs("abcde", "ace") &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                    <!-- Problem: Edit Distance -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Edit Distance</h3>
+                        <p class="mb-4 text-gray-600">Given two strings, find the minimum number of operations (insert, delete, or replace) required to convert one string to the other.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                            `if (w1[i] == w2[j]) dp[i][j] = dp[i-1][j-1]` <br>
+                            `else dp[i][j] = 1 + min({dp[i-1][j], dp[i][j-1], dp[i-1][j-1]})`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(m*n) time, O(m*n) space
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+int minDistance(std::string w1, std::string w2) {
+    int m = w1.length(), n = w2.length();
+    std::vector&lt;std::vector&lt;int&gt;&gt; dp(m + 1, std::vector&lt;int&gt;(n + 1));
+    for (int i = 0; i <= m; ++i) dp[i][0] = i;
+    for (int j = 0; j <= n; ++j) dp[0][j] = j;
+    for (int i = 1; i <= m; ++i) {
+        for (int j = 1; j <= n; ++j) {
+            if (w1[i-1] == w2[j-1]) dp[i][j] = dp[i-1][j-1];
+            else dp[i][j] = 1 + std::min({dp[i-1][j], dp[i][j-1], dp[i-1][j-1]});
+        }
+    }
+    return dp[m][n];
+}
+int main() { std::cout &lt;&lt; "Edit distance: " &lt;&lt; minDistance("horse", "ros") &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                     <!-- Problem: Longest Common Substring -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Longest Common Substring</h3>
+                        <p class="mb-4 text-gray-600">Given two strings, find the length of the longest substring present in both of them.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                            `if (t1[i] == t2[j]) dp[i][j] = 1 + dp[i-1][j-1]` <br>
+                            `else dp[i][j] = 0`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(m*n) time, O(m*n) space
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+int longestCommonSubstring(std::string t1, std::string t2) {
+    int m = t1.length(), n = t2.length();
+    std::vector&lt;std::vector&lt;int&gt;&gt; dp(m + 1, std::vector&lt;int&gt;(n + 1, 0));
+    int maxL = 0;
+    for (int i = 1; i <= m; ++i) {
+        for (int j = 1; j <= n; ++j) {
+            if (t1[i-1] == t2[j-1]) {
+                dp[i][j] = 1 + dp[i-1][j-1];
+                maxL = std::max(maxL, dp[i][j]);
+            } else dp[i][j] = 0;
+        }
+    }
+    return maxL;
+}
+int main() { std::cout &lt;&lt; "LCS Substring: " &lt;&lt; longestCommonSubstring("ABCFG", "BCF") &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                    <!-- Problem: Delete Operation for Two Strings -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Delete Operation for Two Strings</h3>
+                        <p class="mb-4 text-gray-600">Given two strings, find the minimum number of steps required to make them the same. In one step, you can delete any character in either string. This is equivalent to finding the LCS and deleting the rest.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                            `len(w1) + len(w2) - 2 * LCS(w1, w2)`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(m*n) time, O(m*n) space
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+int minDeleteDistance(std::string w1, std::string w2) {
+    int m = w1.length(), n = w2.length();
+    // Re-use LCS logic from above
+    int lcs_len = lcs(w1, w2);
+    return m + n - 2 * lcs_len;
+}
+int main() { std::cout &lt;&lt; "Min delete steps: " &lt;&lt; minDeleteDistance("sea", "eat") &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                    <!-- Problem: Shortest Common Supersequence -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Shortest Common Supersequence</h3>
+                        <p class="mb-4 text-gray-600">Find the length of the shortest string that has both given strings as subsequences. The length is `len(s1) + len(s2) - LCS(s1, s2)`.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                            `len(s1) + len(s2) - LCS(s1, s2)`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(m*n) time, O(m*n) space
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+// Re-uses lcs() function
+int shortestCommonSupersequenceLen(std::string s1, std::string s2) {
+    return s1.length() + s2.length() - lcs(s1, s2);
+}
+int main() { std::cout &lt;&lt; "SCS length: " &lt;&lt; shortestCommonSupersequenceLen("abac", "cab") &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                    <!-- Problem: Is Subsequence -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Is Subsequence</h3>
+                        <p class="mb-4 text-gray-600">Given two strings `s` and `t`, return `true` if `s` is a subsequence of `t`, or `false` otherwise. Solvable with two pointers, but also a simple DP.</p>
+                        <h4 class="font-semibold mb-2">Algorithm Idea:</h4>
+                        <div class="recurrence mb-4">
+                            `LCS(s, t) == s.length()`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation (Two Pointers):</h4>
+                        <pre><code class="language-cpp">// O(length of t) time, O(1) space
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+bool isSubsequence(std::string s, std::string t) {
+    int i = 0, j = 0;
+    while (i < s.length() && j < t.length()) {
+        if (s[i] == t[j]) i++;
+        j++;
+    }
+    return i == s.length();
+}
+int main() { std::cout &lt;&lt; "Is Subsequence: " &lt;&lt; std::boolalpha &lt;&lt; isSubsequence("abc", "ahbgdc") &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Group 4: DP on Subsequences -->
+             <section class="mb-12 problem-group">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-800 group-title">4. DP on Subsequences</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Problem: Longest Increasing Subsequence -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Longest Increasing Subsequence</h3>
+                        <p class="mb-4 text-gray-600">Find the length of the longest subsequence of a given sequence in which the subsequence's elements are in strictly increasing order.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                             `dp[i] = 1 + max(dp[j])` where `0 &lt;= j &lt; i` and `nums[j] &lt; nums[i]`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(N^2) time, O(N) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+int lengthOfLIS(const std::vector&lt;int&gt;&amp; nums) {
+    if (nums.empty()) return 0;
+    std::vector&lt;int&gt; dp(nums.size(), 1);
+    int maxLen = 1;
+    for (size_t i = 1; i &lt; nums.size(); ++i) {
+        for (size_t j = 0; j &lt; i; ++j) {
+            if (nums[j] &lt; nums[i]) {
+                dp[i] = std::max(dp[i], 1 + dp[j]);
+            }
+        }
+        maxLen = std::max(maxLen, dp[i]);
+    }
+    return maxLen;
+}
+int main() { std::vector&lt;int&gt; n = {10,9,2,5,3,7,101,18}; std::cout &lt;&lt; "LIS length: " &lt;&lt; lengthOfLIS(n) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                     <!-- Problem: Longest Increasing Subsequence (O(N log N)) -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Longest Increasing Subsequence (Optimized)</h3>
+                        <p class="mb-4 text-gray-600">An optimized solution to the LIS problem using a patient sorting approach with binary search.</p>
+                        <h4 class="font-semibold mb-2">Algorithm Idea:</h4>
+                        <div class="recurrence mb-4">
+                             Maintain a sorted list `tails`. For each number `x`, if it's > all elements in `tails`, append it. Otherwise, replace the smallest element in `tails` that is >= `x` with `x`.
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(N log N) time, O(N) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+int lengthOfLIS_fast(const std::vector&lt;int&gt;&amp; nums) {
+    if (nums.empty()) return 0;
+    std::vector&lt;int&gt; tails;
+    for (int num : nums) {
+        auto it = std::lower_bound(tails.begin(), tails.end(), num);
+        if (it == tails.end()) tails.push_back(num);
+        else *it = num;
+    }
+    return tails.size();
+}
+int main() { std::vector&lt;int&gt; n = {10,9,2,5,3,7,101,18}; std::cout &lt;&lt; "LIS length (fast): " &lt;&lt; lengthOfLIS_fast(n) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+                     <!-- Problem: Number of Longest Increasing Subsequences -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Number of Longest Increasing Subsequences</h3>
+                        <p class="mb-4 text-gray-600">Given an integer array, find the number of longest increasing subsequences. Two DP arrays are needed: one for length (len) and one for count (cnt).</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                           `if(len[j]+1 > len[i]) len[i]=len[j]+1, cnt[i]=cnt[j]`<br>
+                           `else if(len[j]+1 == len[i]) cnt[i]+=cnt[j]`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(N^2) time, O(N) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;numeric&gt;
+int findNumberOfLIS(const std::vector&lt;int&gt;&amp; nums) {
+    int n = nums.size(), maxLen = 0, res = 0;
+    std::vector&lt;int&gt; len(n, 1), cnt(n, 1);
+    for (int i = 0; i &lt; n; ++i) {
+        for (int j = 0; j &lt; i; ++j) {
+            if (nums[i] > nums[j]) {
+                if (len[j] + 1 > len[i]) {
+                    len[i] = len[j] + 1;
+                    cnt[i] = cnt[j];
+                } else if (len[j] + 1 == len[i]) {
+                    cnt[i] += cnt[j];
+                }
+            }
+        }
+        maxLen = std::max(maxLen, len[i]);
+    }
+    for (int i = 0; i &lt; n; ++i) if (len[i] == maxLen) res += cnt[i];
+    return res;
+}
+int main() { std::vector&lt;int&gt; n = {1,3,5,4,7}; std::cout &lt;&lt; "Number of LIS: " &lt;&lt; findNumberOfLIS(n) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+                    <!-- Problem: Wiggle Subsequence -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Wiggle Subsequence</h3>
+                        <p class="mb-4 text-gray-600">Find the length of the longest wiggle subsequence. A sequence is a wiggle sequence if the differences between successive numbers strictly alternate between positive and negative.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                           `up[i] = (diff > 0) ? down[i-1]+1 : up[i-1]`<br>
+                           `down[i] = (diff < 0) ? up[i-1]+1 : down[i-1]`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(N) time, O(N) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+int wiggleMaxLength(const std::vector&lt;int&gt;&amp; nums) {
+    if (nums.size() < 2) return nums.size();
+    int n = nums.size();
+    std::vector&lt;int&gt; up(n), down(n);
+    up[0] = down[0] = 1;
+    for (int i = 1; i < n; ++i) {
+        if (nums[i] > nums[i-1]) {
+            up[i] = down[i-1] + 1;
+            down[i] = down[i-1];
+        } else if (nums[i] < nums[i-1]) {
+            down[i] = up[i-1] + 1;
+            up[i] = up[i-1];
+        } else {
+            down[i] = down[i-1];
+            up[i] = up[i-1];
+        }
+    }
+    return std::max(down[n-1], up[n-1]);
+}
+int main() { std::vector&lt;int&gt; n = {1,17,5,10,13,15,10,5,16,8}; std::cout &lt;&lt; "Wiggle length: " &lt;&lt; wiggleMaxLength(n) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Group 5: Knapsack Problems -->
+            <section class="mb-12 problem-group">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-800 group-title">5. Knapsack Problems</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    
+                    <!-- Problem: 0/1 Knapsack -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">0/1 Knapsack</h3>
+                        <p class="mb-4 text-gray-600">Given items with weights and values, find the maximum value that can be put in a knapsack of capacity W. You can either take an item or leave it.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                             `if (wt[i] <= w) dp[i][w] = max(val[i] + dp[i-1][w-wt[i]], dp[i-1][w])` <br>
+                             `else dp[i][w] = dp[i-1][w]`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(N*W) time, O(N*W) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+int knapsack(int W, const std::vector&lt;int&gt;&amp; wt, const std::vector&lt;int&gt;&amp; val, int n) {
+    std::vector&lt;std::vector&lt;int&gt;&gt; dp(n + 1, std::vector&lt;int&gt;(W + 1, 0));
+    for (int i = 1; i <= n; i++) {
+        for (int w = 1; w <= W; w++) {
+            if (wt[i-1] <= w) dp[i][w] = std::max(val[i-1] + dp[i-1][w - wt[i-1]], dp[i-1][w]);
+            else dp[i][w] = dp[i-1][w];
+        }
+    }
+    return dp[n][W];
+}
+int main() { std::vector&lt;int&gt; v={60,100,120}, w={10,20,30}; std::cout &lt;&lt; "Max value: " &lt;&lt; knapsack(50, w, v, 3) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                    <!-- Problem: Partition Equal Subset Sum -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Partition Equal Subset Sum</h3>
+                        <p class="mb-4 text-gray-600">Given positive integers, find if the array can be partitioned into two subsets with equal sum. A variation of 0/1 Knapsack.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                             `dp[j] = dp[j] || dp[j - nums[i]]`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(N*sum) time, O(sum) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;numeric&gt;
+bool canPartition(const std::vector&lt;int&gt;&amp; nums) {
+    int sum = std::accumulate(nums.begin(), nums.end(), 0);
+    if (sum % 2 != 0) return false;
+    int target = sum / 2;
+    std::vector&lt;bool&gt; dp(target + 1, false);
+    dp[0] = true;
+    for (int num : nums) {
+        for (int j = target; j >= num; --j) {
+            dp[j] = dp[j] || dp[j - num];
+        }
+    }
+    return dp[target];
+}
+int main() { std::vector&lt;int&gt; n = {1,5,11,5}; std::cout &lt;&lt; "Can partition: " &lt;&lt; std::boolalpha &lt;&lt; canPartition(n) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                    <!-- Problem: Unbounded Knapsack -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Unbounded Knapsack</h3>
+                        <p class="mb-4 text-gray-600">A variation of knapsack where you can use one or more instances of an item.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                             `dp[w] = max(dp[w], val[i] + dp[w - wt[i]])`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(N*W) time, O(W) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+int unboundedKnapsack(int W, const std::vector&lt;int&gt;&amp; wt, const std::vector&lt;int&gt;&amp; val, int n) {
+    std::vector&lt;int&gt; dp(W + 1, 0);
+    for (int w = 1; w <= W; ++w) {
+        for (int i = 0; i < n; ++i) {
+            if (wt[i] <= w) {
+                dp[w] = std::max(dp[w], val[i] + dp[w - wt[i]]);
+            }
+        }
+    }
+    return dp[W];
+}
+int main() { std::vector&lt;int&gt; v={10,40,50,70}, w={1,3,4,5}; std::cout &lt;&lt; "Max value: " &lt;&lt; unboundedKnapsack(8, w, v, 4) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                    <!-- Problem: Target Sum -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Target Sum</h3>
+                        <p class="mb-4 text-gray-600">Assign symbols + or - to each integer in a list to make the sum equal to a target S. Find the number of ways. This maps to a subset sum problem.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                             `dp[j] = dp[j] + dp[j - num]`<br>
+                             Finds subset sum for `(target + total_sum) / 2`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(N*sum) time, O(sum) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;numeric&gt;
+int findTargetSumWays(const std::vector&lt;int&gt;&amp; nums, int S) {
+    int total = std::accumulate(nums.begin(), nums.end(), 0);
+    if (abs(S) > total || (S + total) % 2 != 0) return 0;
+    int target = (S + total) / 2;
+    std::vector&lt;int&gt; dp(target + 1, 0);
+    dp[0] = 1;
+    for (int num : nums) {
+        for (int j = target; j >= num; --j) {
+            dp[j] += dp[j - num];
+        }
+    }
+    return dp[target];
+}
+int main() { std::vector&lt;int&gt; n = {1,1,1,1,1}; std::cout &lt;&lt; "Target sum ways: " &lt;&lt; findTargetSumWays(n, 3) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                    <!-- Problem: Last Stone Weight II -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Last Stone Weight II</h3>
+                        <p class="mb-4 text-gray-600">You are given an array of integers `stones`. We want to smash stones together. If we smash `x` and `y`, the result is `|x-y|`. Find the smallest possible weight of the last remaining stone. This is equivalent to partitioning the set into two subsets with the minimum difference.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                             Maps to subset sum. Find max sum `s1` <= `total/2`. <br>
+                             Result is `total - 2 * s1`.
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(N*sum) time, O(sum) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;numeric&gt;
+int lastStoneWeightII(const std::vector&lt;int&gt;&amp; stones) {
+    int total = std::accumulate(stones.begin(), stones.end(), 0);
+    int target = total / 2;
+    std::vector&lt;bool&gt; dp(target + 1, false);
+    dp[0] = true;
+    int s1 = 0;
+    for (int stone : stones) {
+        for (int j = target; j >= stone; --j) {
+            dp[j] = dp[j] || dp[j - stone];
+        }
+    }
+    for (int j = target; j >= 0; --j) {
+        if (dp[j]) { s1 = j; break; }
+    }
+    return total - 2 * s1;
+}
+int main() { std::vector&lt;int&gt; s = {2,7,4,1,8,1}; std::cout &lt;&lt; "Min last stone: " &lt;&lt; lastStoneWeightII(s) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Group 6: DP on Palindromes -->
+            <section class="mb-12 problem-group">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-800 group-title">6. DP on Palindromes</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    
+                    <!-- Problem: Longest Palindromic Substring -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Longest Palindromic Substring</h3>
+                        <p class="mb-4 text-gray-600">Given a string s, return the longest palindromic substring in s.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                             `dp[i][j] = (s[i] == s[j]) && (j - i < 3 || dp[i+1][j-1])`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(N^2) time, O(N^2) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+std::string longestPalindrome(std::string s) {
+    int n = s.length();
+    if (n < 2) return s;
+    std::vector&lt;std::vector&lt;bool&gt;&gt; dp(n, std::vector&lt;bool&gt;(n, false));
+    int start = 0, maxL = 1;
+    for (int i = 0; i < n; ++i) dp[i][i] = true;
+    for (int len = 2; len <= n; ++len) {
+        for (int i = 0; i <= n - len; ++i) {
+            int j = i + len - 1;
+            if (s[i] == s[j] && (len < 3 || dp[i+1][j-1])) {
+                dp[i][j] = true;
+                if (len > maxL) { start = i; maxL = len; }
+            }
+        }
+    }
+    return s.substr(start, maxL);
+}
+int main() { std::cout &lt;&lt; "LPS: " &lt;&lt; longestPalindrome("babad") &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                     <!-- Problem: Longest Palindromic Subsequence -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Longest Palindromic Subsequence</h3>
+                        <p class="mb-4 text-gray-600">Given a string s, find the longest palindromic subsequence's length. Similar to LCS of the string and its reverse.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                             `if (s[i] == s[j]) dp[i][j] = 2 + dp[i+1][j-1]` <br>
+                             `else dp[i][j] = max(dp[i+1][j], dp[i][j-1])`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(N^2) time, O(N^2) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+int longestPalindromeSubseq(std::string s) {
+    int n = s.length();
+    std::vector&lt;std::vector&lt;int&gt;&gt; dp(n, std::vector&lt;int&gt;(n));
+    for (int i = n - 1; i >= 0; --i) {
+        dp[i][i] = 1;
+        for (int j = i + 1; j < n; ++j) {
+            if (s[i] == s[j]) dp[i][j] = 2 + dp[i+1][j-1];
+            else dp[i][j] = std::max(dp[i+1][j], dp[i][j-1]);
+        }
+    }
+    return dp[0][n-1];
+}
+int main() { std::cout &lt;&lt; "LPS length: " &lt;&lt; longestPalindromeSubseq("bbbab") &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                    <!-- Problem: Palindromic Substrings (Count) -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Palindromic Substrings (Count)</h3>
+                        <p class="mb-4 text-gray-600">Given a string, your task is to count how many palindromic substrings in this string.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                             `if (dp[i][j]) count++`, where `dp` is the table from Longest Palindromic Substring.
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(N^2) time, O(N^2) space
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+int countSubstrings(std::string s) {
+    int n = s.length(), count = 0;
+    std::vector&lt;std::vector&lt;bool&gt;&gt; dp(n, std::vector&lt;bool&gt;(n, false));
+    for (int i = 0; i &lt; n; ++i) {
+        dp[i][i] = true;
+        count++;
+    }
+    for (int len = 2; len <= n; ++len) {
+        for (int i = 0; i <= n - len; ++i) {
+            int j = i + len - 1;
+            if (s[i] == s[j] && (len < 3 || dp[i+1][j-1])) {
+                dp[i][j] = true;
+                count++;
+            }
+        }
+    }
+    return count;
+}
+int main() { std::cout &lt;&lt; "Palindromic Substrings count: " &lt;&lt; countSubstrings("aaa") &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+                    
+                     <!-- Problem: Palindrome Partitioning II -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Palindrome Partitioning II</h3>
+                        <p class="mb-4 text-gray-600">Given a string s, partition s such that every substring of the partition is a palindrome. Return the minimum cuts needed for a palindrome partitioning of s.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                             `cuts[i] = 1 + min(cuts[j-1])` for all `j<=i` where `s[j..i]` is a palindrome.
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(N^2) time, O(N^2) space
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+int minCut(std::string s) {
+    int n = s.length();
+    std::vector&lt;std::vector&lt;bool&gt;&gt; is_palindrome(n, std::vector&lt;bool&gt;(n, false));
+    std::vector&lt;int&gt; cuts(n);
+    for (int i = 0; i < n; ++i) {
+        cuts[i] = i;
+        for (int j = 0; j <= i; ++j) {
+            if (s[i] == s[j] && (i - j < 2 || is_palindrome[j+1][i-1])) {
+                is_palindrome[j][i] = true;
+                cuts[i] = (j == 0) ? 0 : std::min(cuts[i], cuts[j-1] + 1);
+            }
+        }
+    }
+    return cuts[n-1];
+}
+int main() { std::cout &lt;&lt; "Min cuts: " &lt;&lt; minCut("aab") &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                    <!-- Problem: Minimum Insertion Steps to Make a String Palindrome -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Minimum Insertion Steps to Make a String Palindrome</h3>
+                        <p class="mb-4 text-gray-600">Given a string, find the minimum number of characters to be inserted to convert it to a palindrome. This is `n - length of Longest Palindromic Subsequence`.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                            `n - LPS(s)`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(N^2) time, O(N^2) space
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+int minInsertions(std::string s) {
+    // Re-use LPS logic from above
+    return s.length() - longestPalindromeSubseq(s);
+}
+int main() { std::cout &lt;&lt; "Min insertions: " &lt;&lt; minInsertions("mbadm") &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Group 7: Combinations and Permutations DP -->
+            <section class="mb-12 problem-group">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-800 group-title">7. Combinations / Permutations DP</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    
+                    <!-- Problem: Coin Change (Number of ways) -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Coin Change 2 (Number of Ways)</h3>
+                        <p class="mb-4 text-gray-600">Given an amount and coin denominations, find the total number of combinations to make change. Assumes an infinite supply of each coin.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                             `dp[j] = dp[j] + dp[j - coins[i]]`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(amount * n) time, O(amount) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+int change(int amount, const std::vector&lt;int&gt;&amp; coins) {
+    std::vector&lt;unsigned int&gt; dp(amount + 1, 0);
+    dp[0] = 1;
+    for (int coin : coins) {
+        for (int j = coin; j <= amount; ++j) {
+            dp[j] += dp[j - coin];
+        }
+    }
+    return dp[amount];
+}
+int main() { std::vector&lt;int&gt; c={1,2,5}; std::cout &lt;&lt; "# of ways: " &lt;&lt; change(5, c) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+                    
+                    <!-- Problem: Coin Change (Minimum Coins) -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Coin Change (Minimum Coins)</h3>
+                        <p class="mb-4 text-gray-600">Given coins of different denominations and a total amount, compute the fewest number of coins that you need to make up that amount.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                            `dp[i] = 1 + min(dp[i - coin]) for each coin`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(amount * n) time, O(amount) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+#include &lt;climits&gt;
+int coinChange(const std::vector&lt;int&gt;&amp; coins, int amount) {
+    std::vector&lt;int&gt; dp(amount + 1, amount + 1);
+    dp[0] = 0;
+    for (int i = 1; i <= amount; ++i) {
+        for (int coin : coins) {
+            if (i >= coin) {
+                dp[i] = std::min(dp[i], 1 + dp[i - coin]);
+            }
+        }
+    }
+    return dp[amount] > amount ? -1 : dp[amount];
+}
+int main() { std::vector&lt;int&gt; c={1,2,5}; std::cout &lt;&lt; "Min coins: " &lt;&lt; coinChange(c, 11) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                    <!-- Problem: Combination Sum IV -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Combination Sum IV</h3>
+                        <p class="mb-4 text-gray-600">Given an array of distinct integers and a target integer, return the number of possible combinations that add up to target. Order matters (permutations).</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                            `dp[i] = sum(dp[i - num]) for each num in nums`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(target * n) time, O(target) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+int combinationSum4(const std::vector&lt;int&gt;&amp; nums, int target) {
+    std::vector&lt;unsigned int&gt; dp(target + 1, 0);
+    dp[0] = 1;
+    for (int i = 1; i <= target; ++i) {
+        for (int num : nums) {
+            if (i >= num) {
+                dp[i] += dp[i - num];
+            }
+        }
+    }
+    return dp[target];
+}
+int main() { std::vector&lt;int&gt; n={1,2,3}; std::cout &lt;&lt; "Combinations: " &lt;&lt; combinationSum4(n, 4) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+                </div>
+            </section>
+
+             <!-- Group 8: Matrix Chain Multiplication -->
+            <section class="mb-12 problem-group">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-800 group-title">8. Matrix Chain Multiplication (MCM) / Interval DP</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Problem: Matrix Chain Multiplication -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Matrix Chain Multiplication</h3>
+                        <p class="mb-4 text-gray-600">Find the most efficient way to multiply a sequence of matrices. Find the minimum number of scalar multiplications needed.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                             `dp[i][j] = min_{i&lt;=k&lt;j} (dp[i][k] + dp[k+1][j] + dims[i-1]*dims[k]*dims[j])`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(N^3) time, O(N^2) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;climits&gt;
+#include &lt;algorithm&gt;
+int matrixChainOrder(const std::vector&lt;int&gt;&amp; p) {
+    int n = p.size() - 1;
+    if (n <= 1) return 0;
+    std::vector&lt;std::vector&lt;int&gt;&gt; dp(n, std::vector&lt;int&gt;(n, 0));
+    for (int len = 2; len <= n; ++len) {
+        for (int i = 0; i <= n - len; ++i) {
+            int j = i + len - 1;
+            dp[i][j] = INT_MAX;
+            for (int k = i; k < j; ++k) {
+                int cost = dp[i][k] + dp[k+1][j] + p[i] * p[k+1] * p[j+1];
+                dp[i][j] = std::min(dp[i][j], cost);
+            }
+        }
+    }
+    return dp[0][n-1];
+}
+int main() { std::vector&lt;int&gt; dims = {10,30,5,60}; std::cout &lt;&lt; "Min multiplications: " &lt;&lt; matrixChainOrder(dims) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                    <!-- Problem: Burst Balloons -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Burst Balloons</h3>
+                        <p class="mb-4 text-gray-600">Given n balloons with values, you burst a balloon `k` to get `nums[left]*nums[k]*nums[right]` coins. Find the maximum coins you can collect by bursting all balloons.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                             `dp[i][j] = max(dp[i][j], nums[i-1]*nums[k]*nums[j+1] + dp[i][k-1] + dp[k+1][j])`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(N^3) time, O(N^2) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+int maxCoins(std::vector&lt;int&gt;&amp; nums) {
+    nums.insert(nums.begin(), 1);
+    nums.push_back(1);
+    int n = nums.size();
+    std::vector&lt;std::vector&lt;int&gt;&gt; dp(n, std::vector&lt;int&gt;(n, 0));
+    for (int len = 2; len < n; ++len) {
+        for (int left = 0; left < n - len; ++left) {
+            int right = left + len;
+            for (int k = left + 1; k < right; ++k) {
+                dp[left][right] = std::max(dp[left][right], 
+                    nums[left]*nums[k]*nums[right] + dp[left][k] + dp[k][right]);
+            }
+        }
+    }
+    return dp[0][n-1];
+}
+int main() { std::vector&lt;int&gt; b = {3,1,5,8}; std::cout &lt;&lt; "Max coins: " &lt;&lt; maxCoins(b) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                     <!-- Problem: Stone Game -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Stone Game</h3>
+                        <p class="mb-4 text-gray-600">Two players take turns taking a pile of stones from either end of a row. The player with more stones wins. Determine if the first player can win if both play optimally.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                            `dp[i][j] = max(piles[i] - dp[i+1][j], piles[j] - dp[i][j-1])`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(N^2) time, O(N^2) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+bool stoneGame(const std::vector&lt;int&gt;&amp; piles) {
+    int n = piles.size();
+    std::vector&lt;std::vector&lt;int&gt;&gt; dp(n, std::vector&lt;int&gt;(n));
+    for (int i = 0; i &lt; n; ++i) dp[i][i] = piles[i];
+    for (int len = 1; len &lt; n; ++len) {
+        for (int i = 0; i &lt; n - len; ++i) {
+            int j = i + len;
+            dp[i][j] = std::max(piles[i] - dp[i+1][j], piles[j] - dp[i][j-1]);
+        }
+    }
+    return dp[0][n-1] > 0;
+}
+int main() { std::vector&lt;int&gt; p = {5,3,4,5}; std::cout &lt;&lt; "Can player 1 win: " &lt;&lt; std::boolalpha &lt;&lt; stoneGame(p) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+                    
+                    <!-- Problem: Minimum Score Triangulation of Polygon -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Minimum Score Triangulation of Polygon</h3>
+                        <p class="mb-4 text-gray-600">You have a convex n-sided polygon with vertices labeled 0 to n-1 in clockwise order. The score of a triangulation is the sum of the products of the vertices of each triangle. Find the minimum score.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                            `dp[i][j] = min(dp[i][k] + dp[k][j] + A[i]*A[k]*A[j])` for `i < k < j`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(N^3) time, O(N^2) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+#include &lt;climits&gt;
+int minScoreTriangulation(const std::vector&lt;int&gt;&amp; A) {
+    int n = A.size();
+    std::vector&lt;std::vector&lt;int&gt;&gt; dp(n, std::vector&lt;int&gt;(n, 0));
+    for (int len = 3; len <= n; ++len) {
+        for (int i = 0; i <= n - len; ++i) {
+            int j = i + len - 1;
+            dp[i][j] = INT_MAX;
+            for (int k = i + 1; k < j; ++k) {
+                dp[i][j] = std::min(dp[i][j], dp[i][k] + dp[k][j] + A[i]*A[k]*A[j]);
+            }
+        }
+    }
+    return dp[0][n-1];
+}
+int main() { std::vector&lt;int&gt; v = {1,2,3}; std::cout &lt;&lt; "Min score: " &lt;&lt; minScoreTriangulation(v) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Group 9: DP on Trees -->
+            <section class="mb-12 problem-group">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-800 group-title">9. DP on Trees</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Problem: House Robber III -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">House Robber III</h3>
+                        <p class="mb-4 text-gray-600">The houses are arranged in a binary tree. Adjacent houses (parent-child) cannot be robbed together. Find the maximum amount of money that can be robbed.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                             A pair `{with_root, without_root}` is returned for each node. <br>
+                             `with_root = root->val + left.without + right.without` <br>
+                             `without_root = max(left) + max(right)`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(N) time, O(H) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+struct TreeNode { int val; TreeNode *left, *right; };
+// Returns a pair: {max with this node, max without this node}
+std::pair&lt;int, int&gt; robTreeHelper(TreeNode* root) {
+    if (!root) return {0, 0};
+    auto left = robTreeHelper(root->left);
+    auto right = robTreeHelper(root->right);
+    int with_root = root->val + left.second + right.second;
+    int without_root = std::max(left.first, left.second) + std::max(right.first, right.second);
+    return {with_root, without_root};
+}
+int robTree(TreeNode* root) {
+    auto res = robTreeHelper(root);
+    return std::max(res.first, res.second);
+}
+int main() { /* Tree construction needed */ std::cout &lt;&lt; "Requires tree setup." &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                    <!-- Problem: Binary Tree Maximum Path Sum -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Binary Tree Maximum Path Sum</h3>
+                        <p class="mb-4 text-gray-600">A path is any sequence of nodes from some starting node to any node in the tree along the parent-child connections. The path must contain at least one node and does not need to go through the root. Find the max path sum.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                             For each node, the max path is `node->val + max(0, left_gain) + max(0, right_gain)`. <br>The value returned upwards is `node->val + max(0, left_gain, right_gain)`.
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(N) time, O(H) space
+#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;climits&gt;
+// struct TreeNode defined above
+int maxSum = INT_MIN;
+int maxPathDown(TreeNode* node) {
+    if (!node) return 0;
+    int left_gain = std::max(0, maxPathDown(node->left));
+    int right_gain = std::max(0, maxPathDown(node->right));
+    maxSum = std::max(maxSum, node->val + left_gain + right_gain);
+    return node->val + std::max(left_gain, right_gain);
+}
+int maxPathSum(TreeNode* root) {
+    maxPathDown(root);
+    return maxSum;
+}
+int main() { /* Tree construction needed */ std::cout &lt;&lt; "Requires tree setup." &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Group 10: State Machine DP (Stock Problems) -->
+            <section class="mb-12 problem-group">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-800 group-title">10. State Machine DP (Stock Problems)</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Problem: Best Time to Buy and Sell Stock -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Best Time to Buy and Sell Stock</h3>
+                        <p class="mb-4 text-gray-600">You are given an array prices where prices[i] is the price of a given stock on the ith day. You want to maximize your profit by choosing a single day to buy one stock and choosing a different day in the future to sell that stock.</p>
+                        <h4 class="font-semibold mb-2">Algorithm Idea:</h4>
+                        <div class="recurrence mb-4">
+                            Keep track of `min_price` seen so far and `max_profit`. <br> `max_profit = max(max_profit, current_price - min_price)`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(N) time, O(1) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+#include &lt;climits&gt;
+int maxProfitI(const std::vector&lt;int&gt;&amp; prices) {
+    int min_price = INT_MAX;
+    int max_profit = 0;
+    for (int price : prices) {
+        min_price = std::min(min_price, price);
+        max_profit = std::max(max_profit, price - min_price);
+    }
+    return max_profit;
+}
+int main() { std::vector&lt;int&gt; p = {7,1,5,3,6,4}; std::cout &lt;&lt; "Max profit (1 trans): " &lt;&lt; maxProfitI(p) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                    <!-- Problem: Best Time to Buy and Sell Stock II -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Best Time to Buy and Sell Stock II</h3>
+                        <p class="mb-4 text-gray-600">You can complete as many transactions as you like (i.e., buy one and sell one share of the stock multiple times). Find the maximum profit. (Greedy approach works).</p>
+                        <h4 class="font-semibold mb-2">Algorithm Idea:</h4>
+                        <div class="recurrence mb-4">
+                            Sum up all positive price differences: `profit += prices[i] - prices[i-1]` if `prices[i] > prices[i-1]`.
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(N) time, O(1) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+int maxProfitII(const std::vector&lt;int&gt;&amp; prices) {
+    int max_profit = 0;
+    for (size_t i = 1; i < prices.size(); ++i) {
+        if (prices[i] > prices[i - 1]) {
+            max_profit += prices[i] - prices[i - 1];
+        }
+    }
+    return max_profit;
+}
+int main() { std::vector&lt;int&gt; p = {7,1,5,3,6,4}; std::cout &lt;&lt; "Max profit (multi trans): " &lt;&lt; maxProfitII(p) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                     <!-- Problem: Best Time to Buy and Sell Stock III -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Best Time to Buy and Sell Stock III (2 transactions)</h3>
+                        <p class="mb-4 text-gray-600">Find the maximum profit you can achieve with at most two transactions. You cannot engage in multiple transactions at the same time (i.e., you must sell before you buy again).</p>
+                        <h4 class="font-semibold mb-2">State Machine DP:</h4>
+                        <div class="recurrence mb-4">
+                            `buy1 = max(buy1, -price)` <br>
+                            `sell1 = max(sell1, buy1 + price)` <br>
+                            `buy2 = max(buy2, sell1 - price)` <br>
+                            `sell2 = max(sell2, buy2 + price)`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(N) time, O(1) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+#include &lt;climits&gt;
+int maxProfit(const std::vector&lt;int&gt;&amp; prices) {
+    int buy1 = INT_MIN, sell1 = 0, buy2 = INT_MIN, sell2 = 0;
+    for (int p : prices) {
+        buy1 = std::max(buy1, -p);
+        sell1 = std::max(sell1, buy1 + p);
+        buy2 = std::max(buy2, sell1 - p);
+        sell2 = std::max(sell2, buy2 + p);
+    }
+    return sell2;
+}
+int main() { std::vector&lt;int&gt; p = {3,3,5,0,0,3,1,4}; std::cout &lt;&lt; "Max profit: " &lt;&lt; maxProfit(p) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                    <!-- Problem: Best Time to Buy and Sell Stock IV (k transactions) -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Best Time to Buy and Sell Stock IV (k transactions)</h3>
+                        <p class="mb-4 text-gray-600">Find the maximum profit with at most `k` transactions.</p>
+                        <h4 class="font-semibold mb-2">State Machine DP:</h4>
+                        <div class="recurrence mb-4">
+                            `buy[j] = max(buy[j], sell[j-1] - price)` <br>
+                            `sell[j] = max(sell[j], buy[j] + price)`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(N*k) time, O(k) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+#include &lt;climits&gt;
+int maxProfitK(int k, const std::vector&lt;int&gt;&amp; prices) {
+    if (k == 0 || prices.empty()) return 0;
+    if (k >= prices.size() / 2) {
+        int profit = 0;
+        for (size_t i = 1; i < prices.size(); ++i) {
+            if (prices[i] > prices[i-1]) profit += prices[i] - prices[i-1];
+        }
+        return profit;
+    }
+    std::vector&lt;int&gt; buy(k, INT_MIN), sell(k, 0);
+    for (int price : prices) {
+        buy[0] = std::max(buy[0], -price);
+        sell[0] = std::max(sell[0], buy[0] + price);
+        for (int j = 1; j < k; ++j) {
+            buy[j] = std::max(buy[j], sell[j-1] - price);
+            sell[j] = std::max(sell[j], buy[j] + price);
+        }
+    }
+    return sell[k-1];
+}
+int main() { std::vector&lt;int&gt; p = {3,2,6,5,0,3}; std::cout &lt;&lt; "Max profit (k=2): " &lt;&lt; maxProfitK(2, p) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                    <!-- Problem: Best Time to Buy and Sell Stock with Cooldown -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Best Time to Buy and Sell Stock with Cooldown</h3>
+                        <p class="mb-4 text-gray-600">After you sell your stock, you cannot buy stock on the next day (i.e., cooldown period is 1 day).</p>
+                        <h4 class="font-semibold mb-2">State Machine DP:</h4>
+                        <div class="recurrence mb-4">
+                            `bought = max(bought, prev_sold - price)`<br>
+                            `sold = max(sold, bought + price)`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(N) time, O(1) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+#include &lt;climits&gt;
+int maxProfitCooldown(const std::vector&lt;int&gt;&amp; prices) {
+    int sold = 0, held = INT_MIN, rested = 0;
+    for (int price : prices) {
+        int prev_sold = sold;
+        sold = held + price;
+        held = std::max(held, rested - price);
+        rested = std::max(rested, prev_sold);
+    }
+    return std::max(sold, rested);
+}
+int main() { std::vector&lt;int&gt; p = {1,2,3,0,2}; std::cout &lt;&lt; "Max profit (cooldown): " &lt;&lt; maxProfitCooldown(p) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                    <!-- Problem: Best Time to Buy and Sell Stock with Transaction Fee -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Best Time to Buy and Sell Stock with Transaction Fee</h3>
+                        <p class="mb-4 text-gray-600">You may complete as many transactions as you like, but you need to pay a transaction fee for each transaction.</p>
+                        <h4 class="font-semibold mb-2">State Machine DP:</h4>
+                        <div class="recurrence mb-4">
+                           `cash = max(cash, hold + price - fee)`<br>
+                           `hold = max(hold, cash - price)`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(N) time, O(1) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+int maxProfitFee(const std::vector&lt;int&gt;&amp; prices, int fee) {
+    if (prices.empty()) return 0;
+    int cash = 0, hold = -prices[0];
+    for (size_t i = 1; i < prices.size(); ++i) {
+        cash = std::max(cash, hold + prices[i] - fee);
+        hold = std::max(hold, cash - prices[i]);
+    }
+    return cash;
+}
+int main() { std::vector&lt;int&gt; p = {1,3,2,8,4,9}; std::cout &lt;&lt; "Max profit (fee): " &lt;&lt; maxProfitFee(p, 2) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Group 11: Advanced DP (String Matching, etc) -->
+            <section class="mb-12 problem-group">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-800 group-title">11. Advanced DP (String Matching & Others)</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Problem: Distinct Subsequences -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Distinct Subsequences</h3>
+                        <p class="mb-4 text-gray-600">Given two strings S and T, count the number of distinct subsequences of S which equals T.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                            `if(s[i] == t[j]) dp[i][j] = dp[i-1][j-1] + dp[i-1][j]` <br>
+                            `else dp[i][j] = dp[i-1][j]`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(m*n) time, O(m*n) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+int numDistinct(std::string s, std::string t) {
+    int m = s.length(), n = t.length();
+    std::vector&lt;std::vector&lt;unsigned long long&gt;&gt; dp(m + 1, std::vector&lt;unsigned long long&gt;(n + 1, 0));
+    for (int i = 0; i <= m; ++i) dp[i][0] = 1;
+    for (int i = 1; i <= m; ++i) {
+        for (int j = 1; j <= n; ++j) {
+            if (s[i-1] == t[j-1]) dp[i][j] = dp[i-1][j-1] + dp[i-1][j];
+            else dp[i][j] = dp[i-1][j];
+        }
+    }
+    return dp[m][n];
+}
+int main() { std::cout &lt;&lt; "Distinct Subsequences: " &lt;&lt; numDistinct("rabbbit", "rabbit") &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                    <!-- Problem: Regular Expression Matching -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Regular Expression Matching</h3>
+                        <p class="mb-4 text-gray-600">Implement regular expression matching with support for '.' and '*'.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                           `if p[j-1] == '*'`: `dp[i][j] = dp[i][j-2] || (first_match && dp[i-1][j])`<br>
+                           `else`: `dp[i][j] = first_match && dp[i-1][j-1]`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(S*P) time, O(S*P) space
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+bool isMatch(std::string s, std::string p) {
+    int m = s.length(), n = p.length();
+    std::vector&lt;std::vector&lt;bool&gt;&gt; dp(m+1, std::vector&lt;bool&gt;(n+1, false));
+    dp[0][0] = true;
+    for (int j = 1; j <= n; ++j) if (p[j-1] == '*') dp[0][j] = dp[0][j-2];
+    for (int i = 1; i <= m; ++i) {
+        for (int j = 1; j <= n; ++j) {
+            if (p[j-1] == '.' || p[j-1] == s[i-1]) dp[i][j] = dp[i-1][j-1];
+            else if (p[j-1] == '*') {
+                dp[i][j] = dp[i][j-2];
+                if (p[j-2] == '.' || p[j-2] == s[i-1]) dp[i][j] = dp[i][j] || dp[i-1][j];
+            } else dp[i][j] = false;
+        }
+    }
+    return dp[m][n];
+}
+int main() { std::cout &lt;&lt; "Regex match: " &lt;&lt; std::boolalpha &lt;&lt; isMatch("aab", "c*a*b") &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                    <!-- Problem: Wildcard Matching -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Wildcard Matching</h3>
+                        <p class="mb-4 text-gray-600">Implement wildcard pattern matching with support for '?' and '*'. '?' matches any single character. '*' matches any sequence of characters (including the empty sequence).</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                           `if p[j] == '*'`: `dp[i][j] = dp[i-1][j] || dp[i][j-1]`<br>
+                           `else`: `dp[i][j] = (s[i]==p[j] || p[j]=='?') && dp[i-1][j-1]`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(S*P) time, O(S*P) space
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+bool isWildcardMatch(std::string s, std::string p) {
+    int m = s.length(), n = p.length();
+    std::vector&lt;std::vector&lt;bool&gt;&gt; dp(m+1, std::vector&lt;bool&gt;(n+1, false));
+    dp[0][0] = true;
+    for (int j = 1; j <= n; ++j) if (p[j-1] == '*') dp[0][j] = dp[0][j-1];
+    for (int i = 1; i <= m; ++i) {
+        for (int j = 1; j <= n; ++j) {
+            if (p[j-1] == '*') dp[i][j] = dp[i-1][j] || dp[i][j-1];
+            else if (p[j-1] == '?' || s[i-1] == p[j-1]) dp[i][j] = dp[i-1][j-1];
+        }
+    }
+    return dp[m][n];
+}
+int main() { std::cout &lt;&lt; "Wildcard match: " &lt;&lt; std::boolalpha &lt;&lt; isWildcardMatch("adceb", "*a*b") &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                    <!-- Problem: Interleaving String -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Interleaving String</h3>
+                        <p class="mb-4 text-gray-600">Given strings s1, s2, and s3, find whether s3 is formed by an interleaving of s1 and s2.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                           `dp[i][j] = (dp[i-1][j] && s1[i-1]==s3[k]) || (dp[i][j-1] && s2[j-1]==s3[k])` where `k=i+j-1`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(m*n) time, O(m*n) space
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+bool isInterleave(std::string s1, std::string s2, std::string s3) {
+    int m = s1.length(), n = s2.length(), l = s3.length();
+    if (m + n != l) return false;
+    std::vector&lt;std::vector&lt;bool&gt;&gt; dp(m+1, std::vector&lt;bool&gt;(n+1, false));
+    dp[0][0] = true;
+    for (int i = 1; i <= m; ++i) dp[i][0] = dp[i-1][0] && s1[i-1] == s3[i-1];
+    for (int j = 1; j <= n; ++j) dp[0][j] = dp[0][j-1] && s2[j-1] == s3[j-1];
+    for (int i = 1; i <= m; ++i) {
+        for (int j = 1; j <= n; ++j) {
+            dp[i][j] = (dp[i-1][j] && s1[i-1] == s3[i+j-1]) || (dp[i][j-1] && s2[j-1] == s3[i+j-1]);
+        }
+    }
+    return dp[m][n];
+}
+int main() { std::cout &lt;&lt; "Is interleave: " &lt;&lt; isInterleave("aabcc", "dbbca", "aadbbcbcac") &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+                </div>
+            </section>
+
+             <!-- Group 12: Bitmask DP -->
+            <section class="mb-12 problem-group">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-800 group-title">12. Bitmask DP</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Problem: Traveling Salesperson Problem (TSP) -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Traveling Salesperson Problem (TSP)</h3>
+                        <p class="mb-4 text-gray-600">Given a set of cities and distances between every pair of cities, the problem is to find the shortest possible route that visits each city exactly once and returns to the origin city.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                           `dp[mask][i] = min(dp[mask ^ (1<<i)][j] + dist[j][i])` over all `j` in `mask`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(n^2 * 2^n) time, O(n * 2^n) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+#include &lt;climits&gt;
+int tsp(const std::vector&lt;std::vector&lt;int&gt;&gt;&amp; dist) {
+    int n = dist.size();
+    std::vector&lt;std::vector&lt;int&gt;&gt; dp(1 &lt;&lt; n, std::vector&lt;int&gt;(n, INT_MAX / 2));
+    dp[1][0] = 0; // Start at city 0, mask is 0...001
+    for (int mask = 1; mask &lt; (1 &lt;&lt; n); ++mask) {
+        for (int i = 0; i &lt; n; ++i) {
+            if (mask & (1 &lt;&lt; i)) { // if city i is in the set
+                for (int j = 0; j &lt; n; ++j) {
+                    if (j != i && (mask & (1 &lt;&lt; j))) { // if city j is in the set and is not i
+                        dp[mask][i] = std::min(dp[mask][i], dp[mask ^ (1 &lt;&lt; i)][j] + dist[j][i]);
+                    }
+                }
+            }
+        }
+    }
+    int res = INT_MAX;
+    for (int i = 1; i &lt; n; ++i) {
+        res = std::min(res, dp[(1 &lt;&lt; n) - 1][i] + dist[i][0]);
+    }
+    return res;
+}
+int main() { std::vector&lt;std::vector&lt;int&gt;&gt; d = {{0,10,15,20},{10,0,35,25},{15,35,0,30},{20,25,30,0}}; std::cout &lt;&lt; "TSP min cost: " &lt;&lt; tsp(d) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+                    
+                    <!-- Problem: Maximum Students Taking Exam -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Maximum Students Taking Exam</h3>
+                        <p class="mb-4 text-gray-600">Given a `m*n` matrix `seats` representing classroom seating, find the maximum number of students that can be seated so that no two students are adjacent (left, right, top-left, top-right).</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                           `dp[i][mask] = max(dp[i][mask], dp[i-1][prev_mask] + #_bits(mask))`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(m * 4^n) time, O(m * 2^n) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+int maxStudents(std::vector&lt;std::vector&lt;char&gt;&gt;&amp; seats) {
+    int m = seats.size(), n = seats[0].size();
+    std::vector&lt;int&gt; valid_rows(m);
+    for(int i = 0; i < m; ++i) {
+        for(int j = 0; j < n; ++j) {
+            valid_rows[i] = (valid_rows[i] << 1) | (seats[i][j] == '.');
+        }
+    }
+    std::vector&lt;std::vector&lt;int&gt;&gt; dp(m + 1, std::vector&lt;int&gt;(1 << n, -1));
+    dp[0][0] = 0;
+    for(int i = 1; i <= m; ++i) {
+        int valid = valid_rows[i-1];
+        for(int j = 0; j < (1 << n); ++j) { // current row mask
+            if((j & valid) == j && !(j & (j >> 1))) { // is valid seating
+                for(int k = 0; k < (1 << n); ++k) { // prev row mask
+                    if(dp[i-1][k] != -1 && !(j & (k >> 1)) && !((j >> 1) & k)) {
+                        dp[i][j] = std::max(dp[i][j], dp[i-1][k] + __builtin_popcount(j));
+                    }
+                }
+            }
+        }
+    }
+    return *std::max_element(dp[m].begin(), dp[m].end());
+}
+int main() { /* Example setup needed */ return 0; }</code></pre>
+                    </div>
+                </div>
+            </section>
+            
+             <!-- Group 13: Digit DP -->
+            <section class="mb-12 problem-group">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-800 group-title">13. Digit DP</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Problem: Count Numbers with Unique Digits -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Count Numbers with Unique Digits</h3>
+                        <p class="mb-4 text-gray-600">Given a non-negative integer n, count all numbers with unique digits, x, where 0 <= x < 10^n.</p>
+                        <h4 class="font-semibold mb-2">Combinatorial Logic:</h4>
+                        <div class="recurrence mb-4">
+                           `f(k)` = count of numbers with `k` unique digits.<br>
+                           `f(1)=10`. `f(2)=9*9`. `f(3)=f(2)*8`.
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(n) time, O(1) space
+#include &lt;iostream&gt;
+int countNumbersWithUniqueDigits(int n) {
+    if (n == 0) return 1;
+    int res = 10;
+    int uniqueDigits = 9;
+    int availableNumber = 9;
+    while (n-- > 1 && availableNumber > 0) {
+        uniqueDigits = uniqueDigits * availableNumber;
+        res += uniqueDigits;
+        availableNumber--;
+    }
+    return res;
+}
+int main() { std::cout &lt;&lt; "Count for n=2: " &lt;&lt; countNumbersWithUniqueDigits(2) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                    <!-- Problem: Numbers At Most N Given Digit Set -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Numbers At Most N Given Digit Set</h3>
+                        <p class="mb-4 text-gray-600">Given a sorted set of digits, find the number of positive integers that can be formed that are less than or equal to `N`.</p>
+                        <h4 class="font-semibold mb-2">Digit DP Logic:</h4>
+                        <div class="recurrence mb-4">
+                           Count numbers with fewer digits than N. Then, count numbers with the same number of digits by iterating through digits of N from left to right.
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(logN) time, O(logN) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;cmath&gt;
+int atMostNGivenDigitSet(const std::vector&lt;std::string&gt;&amp; digits, int n) {
+    std::string s = std::to_string(n);
+    int len = s.length(), d_size = digits.size(), res = 0;
+    for (int i = 1; i < len; ++i) res += pow(d_size, i);
+    for (int i = 0; i < len; ++i) {
+        bool has_same_num = false;
+        for (const std::string& d : digits) {
+            if (d[0] < s[i]) res += pow(d_size, len - 1 - i);
+            else if (d[0] == s[i]) has_same_num = true;
+        }
+        if (!has_same_num) return res;
+    }
+    return res + 1;
+}
+int main() { std::vector&lt;std::string&gt; d={"1","3","5","7"}; std::cout &lt;&lt; "Count: " &lt;&lt; atMostNGivenDigitSet(d, 100) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Group 14: Miscellaneous DP -->
+            <section class="mb-12 problem-group">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-800 group-title">14. Miscellaneous DP</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Problem: Frog Jump -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Frog Jump</h3>
+                        <p class="mb-4 text-gray-600">A frog is crossing a river. The river is divided into units, and some have stones. The frog can only jump on stones. Starting on the first stone (position 0), the frog's first jump must be 1 unit. If the last jump was k units, the next jump must be k-1, k, or k+1 units. Can the frog reach the last stone?</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                           `dp[i]` = set of jump sizes that can reach stone `i`.
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(N^2) time, O(N^2) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;unordered_map&gt;
+#include &lt;unordered_set&gt;
+bool canCross(const std::vector&lt;int&gt;&amp; stones) {
+    std::unordered_map&lt;int, std::unordered_set&lt;int&gt;&gt; dp;
+    dp[0].insert(0);
+    for (int stone : stones) {
+        for (int k : dp[stone]) {
+            for (int step = k - 1; step <= k + 1; ++step) {
+                if (step > 0) {
+                    dp[stone + step].insert(step);
+                }
+            }
+        }
+    }
+    return !dp[stones.back()].empty();
+}
+int main() { std::vector&lt;int&gt; s = {0,1,3,5,6,8,12,17}; std::cout &lt;&lt; "Can cross: " &lt;&lt; canCross(s) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                    <!-- Problem: 2 Keys Keyboard -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">2 Keys Keyboard</h3>
+                        <p class="mb-4 text-gray-600">You have a notepad that can perform two operations: Copy All and Paste. Find the minimum number of operations to get exactly 'n' A's.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                           Prime factorization. Sum of prime factors. <br>
+                           Or `dp[i] = min(dp[j] + i/j)` where `j` divides `i`.
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(sqrt(n)) time, O(1) space
+#include &lt;iostream&gt;
+int minSteps(int n) {
+    int ans = 0, d = 2;
+    while (n > 1) {
+        while (n % d == 0) {
+            ans += d;
+            n /= d;
+        }
+        d++;
+    }
+    return ans;
+}
+int main() { std::cout &lt;&lt; "Min steps for 9: " &lt;&lt; minSteps(9) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+
+                    <!-- Problem: 4 Keys Keyboard -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">4 Keys Keyboard</h3>
+                        <p class="mb-4 text-gray-600">You can type 'A', Select All, Copy, and Paste. Find the maximum number of 'A's you can produce with `N` key presses.</p>
+                        <h4 class="font-semibold mb-2">Recurrence Relation:</h4>
+                        <div class="recurrence mb-4">
+                           `dp[i] = max(dp[i-1]+1, max_{j<i-2}(dp[j] * (i-j-1)))`
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(N^2) time, O(N) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+int maxA(int N) {
+    std::vector&lt;int&gt; dp(N + 1);
+    for (int i = 1; i <= N; ++i) {
+        dp[i] = dp[i-1] + 1;
+        for (int j = 1; j < i - 2; ++j) {
+            dp[i] = std::max(dp[i], dp[j] * (i - j - 1));
+        }
+    }
+    return dp[N];
+}
+int main() { std::cout &lt;&lt; "Max 'A's for N=7: " &lt;&lt; maxA(7) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+                    
+                    <!-- Problem: Russian Doll Envelopes -->
+                    <div class="bg-white p-6 rounded-lg shadow-md problem-card">
+                        <h3 class="text-xl font-semibold mb-2 text-indigo-700">Russian Doll Envelopes</h3>
+                        <p class="mb-4 text-gray-600">You have a number of envelopes with widths and heights. Find the maximum number of envelopes you can "Russian doll" (put one inside another). An envelope can fit if both width and height are greater. This reduces to Longest Increasing Subsequence.</p>
+                        <h4 class="font-semibold mb-2">Algorithm Idea:</h4>
+                        <div class="recurrence mb-4">
+                           Sort envelopes by width ascending. If widths are equal, sort by height descending. Then find the LIS on the heights.
+                        </div>
+                        <h4 class="font-semibold mb-2">C++ Implementation:</h4>
+                        <pre><code class="language-cpp">// O(N log N) time, O(N) space
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+int maxEnvelopes(std::vector&lt;std::vector&lt;int&gt;&gt;&amp; envelopes) {
+    std::sort(envelopes.begin(), envelopes.end(), [](const auto& a, const auto& b) {
+        return a[0] < b[0] || (a[0] == b[0] && a[1] > b[1]);
+    });
+    std::vector&lt;int&gt; tails;
+    for (const auto& env : envelopes) {
+        auto it = std::lower_bound(tails.begin(), tails.end(), env[1]);
+        if (it == tails.end()) tails.push_back(env[1]);
+        else *it = env[1];
+    }
+    return tails.size();
+}
+int main() { std::vector&lt;std::vector&lt;int&gt;&gt; e = {{5,4},{6,4},{6,7},{2,3}}; std::cout &lt;&lt; "Max envelopes: " &lt;&lt; maxEnvelopes(e) &lt;&lt; std::endl; return 0; }</code></pre>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        function filterProblems() {
+            const input = document.getElementById('searchInput');
+            const filter = input.value.toUpperCase();
+            const container = document.getElementById('problemsContainer');
+            const cards = container.getElementsByClassName('problem-card');
+
+            for (let i = 0; i < cards.length; i++) {
+                const title = cards[i].getElementsByTagName('h3')[0];
+                const description = cards[i].getElementsByTagName('p')[0];
+                if (title || description) {
+                    const textValue = (title.textContent || title.innerText) + (description.textContent || description.innerText);
+                    if (textValue.toUpperCase().indexOf(filter) > -1) {
+                        cards[i].style.display = "";
+                    } else {
+                        cards[i].style.display = "none";
+                    }
+                }
+            }
+            
+            // Hide group titles if all cards within are hidden
+            const groups = container.getElementsByClassName('problem-group');
+            for (let i = 0; i < groups.length; i++) {
+                const visibleCards = groups[i].querySelectorAll('.problem-card[style=""]');
+                if (visibleCards.length === 0) {
+                     groups[i].style.display = "none";
+                } else {
+                     groups[i].style.display = "";
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>
+
